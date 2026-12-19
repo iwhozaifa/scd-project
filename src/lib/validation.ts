@@ -1,0 +1,46 @@
+import { z } from "zod";
+
+const id = z.string().min(1).max(64);
+
+const answers = z
+  .array(
+    z.object({
+      questionId: id,
+      selectedOptionIds: z.array(id).max(20),
+    })
+  )
+  .max(500);
+
+/** Body of a quiz or exam submission. Exam time is measured by the server, not sent. */
+export const submitAnswersSchema = z.object({ answers });
+
+export const dayProgressSchema = z.object({
+  dayId: id,
+  status: z.enum(["NOT_STARTED", "IN_PROGRESS", "COMPLETED"]),
+});
+
+export const enrollmentSchema = z.object({ subjectId: id });
+
+export const taskSubmitSchema = z.object({
+  status: z.enum(["COMPLETED", "ATTEMPTED", "SKIPPED"]),
+  notes: z.string().max(5000).optional(),
+});
+
+export const projectProgressSchema = z.object({
+  stepCompleted: z.number().int().min(0),
+});
+
+export const registerSchema = z.object({
+  name: z.string().trim().min(1).max(100),
+  email: z.string().trim().toLowerCase().pipe(z.email().max(254)),
+  // bcrypt only uses the first 72 bytes
+  password: z
+    .string()
+    .min(8, "Password must be at least 8 characters")
+    .refine((p) => Buffer.byteLength(p) <= 72, "Password is too long"),
+});
+
+export const loginSchema = z.object({
+  email: z.string().trim().toLowerCase().pipe(z.email().max(254)),
+  password: z.string().min(1).max(200),
+});
