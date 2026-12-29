@@ -23,7 +23,6 @@ async function main() {
   });
   if (!subject) throw new Error("Run npm run db:seed first (no devops subject found)");
   const days = subject.modules.flatMap((m) => m.days).sort((a, b) => a.dayNumber - b.dayNumber);
-  const project = await db.project.findFirst({ where: { subjectId: subject.id }, orderBy: { createdAt: "asc" } });
 
   const people = [
     { email: "demo@devops-tutor.local", name: "Demo Learner", role: "USER" as const, daysDone: 5, quizzesPassed: 4 },
@@ -55,11 +54,6 @@ async function main() {
         }));
         await assessmentService.submit(user.id, { kind: "quiz", id: quiz.id, answers });
       }
-    }
-    if (project && person.email.startsWith("demo")) {
-      const progress = createProgressService({ repos: repositories, inTransaction });
-      await progress.completeProjectStep(user.id, project.id, 0);
-      await progress.completeProjectStep(user.id, project.id, 1);
     }
   }
 

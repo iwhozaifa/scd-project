@@ -156,7 +156,7 @@ Demo accounts (password `demo-password-123` for all of them):
 
 | Email | Role | State |
 | --- | --- | --- |
-| `demo@devops-tutor.local` | Learner | 5 days done, 4 quizzes passed, a 5-day streak, a project in progress |
+| `demo@devops-tutor.local` | Learner | 5 days done, 4 quizzes passed, a 5-day streak (projects stay locked until all lessons are done) |
 | `admin@devops-tutor.local` | Admin | Opens the admin panel at `/admin` |
 | `sam@devops-tutor.local`, `alex@devops-tutor.local` | Learners | Fill the leaderboard |
 
